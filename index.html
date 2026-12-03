@@ -1,87 +1,174 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6ecd9">
-<title>BYLHN Apps</title>
-<meta name="description" content="bylhn이 필요해서 직접 만든 앱들과, 각 앱을 어떤 생각으로 설계했는지."><meta property="og:title" content="BYLHN Apps"><meta property="og:description" content="필요해서 직접 만든 앱들, 그리고 왜 이렇게 만들었는지."><meta property="og:url" content="https://bylhn.dev/">
+<meta name="theme-color" content="#4f1fb8">
+<meta name="color-scheme" content="dark">
+<title>bylhn / apps</title>
+<meta name="description" content="Apps by bylhn — built because I needed them. Desktop Planner, a study planner pinned to your Windows desktop, and more on the way.">
+<meta property="og:title" content="bylhn / apps">
+<meta property="og:description" content="Apps I built because I needed them.">
+<meta property="og:url" content="https://bylhn.dev/">
+<meta property="og:image" content="https://bylhn.dev/planner-shot.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper:#f6ecd9; --card:#fff8ea; --ink:#3b332c; --soft:#6f6357; --line:#d9c6a5;
-    --brown:#927859; --accent:#6b5cff; --accent-ink:#fff;
+    /* background */
+    --bg-1: #c9a0ff; --bg-2: #7b45d8; --bg-3: #4f1fb8; --bg-4: #1a0e3a; --bg-5: #050208;
+    /* glass */
+    --glass: rgba(255, 255, 255, .10); --glass-2: rgba(255, 255, 255, .14);
+    --glass-line: rgba(255, 255, 255, .20); --glass-shadow: 0 24px 60px rgba(10, 2, 30, .35);
+    /* text */
+    --ink: #fff; --soft: rgba(255, 255, 255, .78); --faint: rgba(255, 255, 255, .55);
+    /* logo gradient */
+    --apps-1: #2f5bea; --apps-2: #6a5cff; --apps-3: #d07ae8;
+    /* shape */
+    --r-xl: 28px; --r-lg: 24px; --r-pill: 999px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper:#1c1915; --card:#26221c; --ink:#efe6d6; --soft:#b5a894; --line:#4a4033; --brown:#c4a57c; --accent:#9d92ff; --accent-ink:#17142e; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-3);
   }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Serif KR",serif; line-height:1.75; -webkit-font-smoothing:antialiased; }
-  main { max-width:760px; margin:0 auto; padding:56px 20px 72px; }
-  .brand { margin:0 0 28px; color:var(--brown); font-weight:700; letter-spacing:.18em; font-size:.85rem; }
-  footer { margin-top:40px; color:var(--soft); font-size:.88rem; text-align:center; } footer a { color:var(--soft); }
-  h1 { font-size:2rem; margin:0 0 6px; letter-spacing:-.01em; }
-  .lead { color:var(--soft); margin:0 0 40px; }
-  .app { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px 28px 26px; box-shadow:0 10px 30px rgba(80,60,30,.08); }
-  .head { display:flex; gap:16px; align-items:center; margin-bottom:18px; }
-  .head img { width:56px; height:56px; border-radius:14px; flex:none; }
-  .head h2 { font-size:1.35rem; margin:0; }
-  .head p { margin:0; color:var(--soft); font-size:.92rem; }
-  h3 { font-size:1rem; margin:24px 0 8px; color:var(--brown); letter-spacing:.02em; }
-  .why { margin:0; }
-  ol { margin:0; padding-left:1.3em; }
-  ol li { margin:6px 0; }
-  ol b { font-weight:700; }
-  .meta { color:var(--soft); font-size:.88rem; margin:22px 0 0; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px; font-weight:600; text-decoration:none; font-size:.97rem; }
-  .btn.go { background:var(--accent); color:var(--accent-ink); }
-  .btn.go:hover { filter:brightness(1.08); }
-  .btn.sub { border:1px solid var(--line); color:var(--ink); }
-  .btn.sub:hover { border-color:var(--brown); }
-  .next { margin-top:28px; padding:20px; border:1px dashed var(--line); border-radius:18px; color:var(--soft); text-align:center; font-size:.93rem; }
-  @media (max-width:520px) { main { padding:40px 16px 56px; } .app { padding:22px 18px; } h1 { font-size:1.6rem; } }
+  /* fixed gradient layer (background-attachment: fixed is unreliable on phones) */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 22%, var(--bg-3) 45%, var(--bg-4) 78%, var(--bg-5) 100%);
+  }
+  a { color: inherit; }
+  .glass {
+    background: linear-gradient(135deg, var(--glass-2), var(--glass));
+    border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 16px 48px; }
+  .hero-card {
+    width: min(1000px, 100%); min-height: min(470px, 68svh); border-radius: var(--r-xl);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 20px;
+    animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  h1 {
+    margin: 0; font-family: "Yellowtail", cursive; font-weight: 400; line-height: 1.1;
+    font-size: clamp(2.6rem, 12vw, 7.5rem); letter-spacing: .01em; white-space: nowrap; text-shadow: 0 4px 24px rgba(20, 0, 60, .25);
+  }
+  h1 .apps {
+    background: linear-gradient(100deg, var(--apps-1), var(--apps-2) 55%, var(--apps-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+    padding-right: .12em; /* keeps the script's last stroke from clipping */
+  }
+  .tagline { margin: 14px 0 0; color: var(--soft); font-size: clamp(1rem, 2.4vw, 1.15rem); letter-spacing: .01em; }
+
+  .more {
+    display: inline-flex; align-items: center; gap: 22px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill);
+    background: linear-gradient(90deg, #000 0%, #000 55%, #8a63e8 100%); border: 1px solid rgba(255, 255, 255, .35);
+    color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3); transition: transform .2s, box-shadow .2s;
+    animation: rise .9s .2s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .more .arrow { width: 30px; height: 30px; border-radius: 50%; background: #000; display: grid; place-items: center; transition: transform .25s; }
+  .more:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0, 0, 0, .4); }
+  .more:hover .arrow { transform: translateY(2px); }
+  .more:focus-visible, .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  /* ---------- apps ---------- */
+  .apps-section { padding: 24px 16px 40px; }
+  .board { width: min(1000px, 100%); margin: 0 auto; border-radius: var(--r-xl); padding: 16px; display: grid; gap: 16px; }
+  .app { border-radius: var(--r-lg); padding: 32px; }
+
+  .planner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .head img { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+  .head h2 { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; }
+  .head p { margin: 0; color: var(--faint); font-size: .9rem; }
+  .why { margin: 18px 0 0; color: var(--soft); font-size: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 5px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .16); font-size: .82rem; font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: var(--r-pill); font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .2s, background .2s; }
+  .btn.go { background: #fff; color: #3b1a9a; }
+  .btn.go:hover { transform: translateY(-2px); }
+  .btn.sub { border: 1px solid rgba(255, 255, 255, .35); }
+  .btn.sub:hover { background: rgba(255, 255, 255, .1); }
+  .meta { margin: 14px 0 0; color: var(--faint); font-size: .82rem; }
+  .shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .25); box-shadow: 0 18px 40px rgba(10, 2, 30, .35); transform: rotate(1.2deg); transition: transform .4s; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .planner:hover .shot { transform: rotate(0deg) scale(1.01); }
+
+  .soon { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; opacity: .75; border-style: dashed; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-pill); background: rgba(0, 0, 0, .25); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .soon h2 { margin: 0; font-family: "Yellowtail", cursive; font-weight: 400; font-size: 2.4rem; }
+  .soon p { margin: 0; color: var(--soft); }
+
+  footer { padding: 8px 16px 40px; text-align: center; color: var(--faint); font-size: .85rem; }
+  footer a { color: var(--soft); text-underline-offset: 3px; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .planner { grid-template-columns: 1fr; gap: 24px; }
+    .shot { transform: none; }
+    .app { padding: 24px 20px; }
+    .board { padding: 10px; gap: 10px; border-radius: var(--r-lg); }
+    .hero-card { min-height: 52svh; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="brand">BYLHN</p>
-  <h1>필요해서 만든 앱</h1>
-  <p class="lead">제가 필요해서 직접 만든 것들이에요. 무엇을 만들었는지보다, 왜 이렇게 만들었는지를 먼저 적어 둡니다.</p>
 
-  <article class="app">
-    <div class="head">
-      <img src="planner-icon.png" alt="" onerror="this.remove()">
+<section class="hero">
+  <div class="hero-card glass">
+    <h1>bylhn <span aria-hidden="true">/</span> <span class="apps">apps</span></h1>
+    <p class="tagline">Apps I built because I needed them.</p>
+  </div>
+  <a class="more" href="#apps">Read more <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+</section>
+
+<section class="apps-section" id="apps">
+  <div class="board glass">
+
+    <article class="app planner glass">
       <div>
-        <h2>Desktop Planner</h2>
-        <p>바탕화면에 붙어 있는 스터디 플래너 · Windows</p>
+        <div class="head">
+          <img src="planner-icon.png" alt="" width="52" height="52">
+          <div>
+            <h2>Desktop Planner</h2>
+            <p>Study planner · Windows</p>
+          </div>
+        </div>
+        <p class="why">When I wrote my study plans in an app, I stopped opening the app. A plan works when it's always in sight, so I pinned it to the desktop: no window to open, it's just there when you turn on your PC.</p>
+        <ul class="chips">
+          <li>Always on your desktop</li>
+          <li>Your data stays on your PC</li>
+          <li>Google Calendar sync</li>
+        </ul>
+        <div class="actions">
+          <a class="btn go" href="https://planner.bylhn.dev/">Go to Planner →</a>
+          <a class="btn sub" href="https://github.com/bylhn/desktop-planner" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="meta">Windows 10/11 · Free · Open source (MIT) · Try it in your browser</p>
       </div>
-    </div>
+      <figure class="shot"><img src="planner-shot.png" alt="Desktop Planner showing today's routines, to-dos and a monthly calendar" width="1250" height="900" loading="lazy"></figure>
+    </article>
 
-    <h3>왜 만들었나</h3>
-    <p class="why">시험 기간에 할 일을 앱에 적어 두면, 그 앱을 열어 보지 않게 되더라고요. 계획은 <b>찾아가서 보는 것</b>이 아니라 <b>늘 눈에 들어와 있어야</b> 지켜진다고 생각했어요. 그래서 따로 열 필요 없이, 컴퓨터를 켜면 바탕화면에 그대로 보이는 플래너를 만들었습니다.</p>
+    <article class="app soon glass" aria-label="Next app, coming soon">
+      <span class="badge">🔒 Coming soon</span>
+      <h2>Next app</h2>
+      <p>Something new is in the works.</p>
+    </article>
 
-    <h3>설계할 때 지킨 원칙</h3>
-    <ol>
-      <li><b>열지 않아도 보이게.</b> 작업표시줄에 뜨지 않고, 다른 창 뒤 바탕화면에만 머물러요. 창을 내리면(⊞+D) 바로 보여요.</li>
-      <li><b>기록은 내 컴퓨터에.</b> 가입도, 서버도 없어요. 모든 기록은 내 PC에만 저장되고 매일 자동으로 백업돼요.</li>
-      <li><b>쓰던 캘린더 그대로.</b> 새 일정 앱을 익히게 하지 않고, 이미 쓰는 구글 캘린더를 보여 주고 거기에 바로 등록·수정해요. 폰에도 그대로 떠요.</li>
-      <li><b>공부를 방해하지 않게.</b> 알림은 내가 🔔를 누른 것만, 소리 없이 와요.</li>
-      <li><b>선택은 사용자에게.</b> 업데이트는 거절할 수 있고, 코드는 전부 공개(MIT)라 필요하면 직접 고쳐 쓸 수 있어요.</li>
-    </ol>
+  </div>
+</section>
 
-    <p class="meta">Windows 10/11 · 무료 · 설치 없이 웹에서 체험 가능</p>
-    <div class="actions">
-      <a class="btn go" href="https://planner.bylhn.dev/">플래너로 이동 →</a>
-      <a class="btn sub" href="https://github.com/bylhn/desktop-planner" target="_blank" rel="noopener">코드 보기 (GitHub)</a>
-    </div>
-  </article>
+<footer>Made by <a href="https://bylhn.github.io/">bylhn</a> · <a href="https://github.com/bylhn" target="_blank" rel="noopener">GitHub</a></footer>
 
-  <p class="next">다음에 만드는 앱도 이곳에 이어서 적을게요.</p>
-  <footer>만든 사람 · <a href="https://bylhn.github.io/">bylhn</a> · <a href="https://github.com/bylhn">GitHub</a></footer>
-</main>
 </body>
 </html>
