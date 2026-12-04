@@ -3,7 +3,6 @@ const invitation = document.getElementById('invitation');
 const video = document.getElementById('introVideo');
 const enterPanel = document.getElementById('enterPanel');
 const startButton = document.getElementById('startButton');
-const soundButton = document.getElementById('soundButton');
 const replayButton = document.getElementById('replayButton');
 const countdown = document.getElementById('countdown');
 const status = document.getElementById('status');
@@ -39,8 +38,7 @@ function playOpening() {
   opening.hidden = false;
   enterPanel.hidden = true;
   video.currentTime = 0;
-  video.muted = false;
-  soundButton.textContent = '소리 켜짐';
+  video.muted = false; // always with sound; if the browser blocks that, one tap on "입장하기" starts it
   video.play().catch(() => { enterPanel.hidden = false; });
 }
 
@@ -48,10 +46,6 @@ startButton.addEventListener('click', () => {
   enterPanel.hidden = true;
   video.muted = false;
   video.play().catch(() => { enterPanel.hidden = false; });
-});
-soundButton.addEventListener('click', () => {
-  video.muted = !video.muted;
-  soundButton.textContent = video.muted ? '소리 꺼짐' : '소리 켜짐';
 });
 replayButton.addEventListener('click', playOpening);
 video.addEventListener('ended', showInvitation);
