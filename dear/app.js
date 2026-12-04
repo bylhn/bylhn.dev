@@ -7,11 +7,11 @@ const replayButton = document.getElementById('replayButton');
 const countdown = document.getElementById('countdown');
 const status = document.getElementById('status');
 const releaseAt = Date.parse('2026-12-31T00:00:00+09:00');
-const desktopVideo = window.matchMedia('(min-width: 701px)');
+const mobileVideo = window.matchMedia('(max-width: 700px) and (pointer: coarse)');
 let transitioned = false;
 
 function selectVideo() {
-  const wide = desktopVideo.matches;
+  const wide = !mobileVideo.matches;
   const src = wide ? './mailbox-intro-wide.mp4' : './mailbox-intro.mp4';
   if (video.getAttribute('src') === src) return;
   video.src = src;
@@ -61,7 +61,7 @@ startButton.addEventListener('click', () => {
 replayButton.addEventListener('click', playOpening);
 video.addEventListener('ended', showInvitation);
 video.addEventListener('error', showInvitation);
-desktopVideo.addEventListener('change', () => {
+mobileVideo.addEventListener('change', () => {
   selectVideo();
   if (!opening.hidden) playOpening();
 });
