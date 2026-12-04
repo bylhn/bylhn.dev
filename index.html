@@ -12,9 +12,17 @@
 <meta property="og:url" content="https://bylhn.dev/">
 <meta property="og:image" content="https://bylhn.dev/planner-shot.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  (function () {
+    var q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1], s = null;
+    try { s = localStorage.getItem('bylhn-lang'); } catch (e) {}
+    document.documentElement.lang = q || s || ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Damion&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
     /* background */
@@ -34,7 +42,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
   body {
     margin: 0; min-height: 100vh; color: var(--ink);
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: "Inter", "Pretendard", "Segoe UI", "Malgun Gothic", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased;
     background-color: var(--bg-3);
   }
   /* fixed gradient layer (background-attachment: fixed is unreliable on phones) */
@@ -111,6 +119,14 @@
   footer { padding: 8px 16px 40px; text-align: center; color: var(--faint); font-size: .85rem; }
   footer a { color: var(--soft); text-underline-offset: 3px; }
 
+  /* language switch */
+  html[lang="ko"] [data-l="en"], html[lang="en"] [data-l="ko"] { display: none !important; }
+  html[lang="ko"] .why, html[lang="ko"] .soon p, html[lang="ko"] .tagline { word-break: keep-all; }
+  .lang-sw { position: fixed; top: 16px; right: 16px; z-index: 10; display: inline-flex; padding: 3px; border-radius: var(--r-pill); }
+  .lang-sw button { font: inherit; border: 0; background: none; cursor: pointer; color: var(--soft); padding: 5px 12px; border-radius: var(--r-pill); font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+  .lang-sw button[aria-pressed="true"] { background: #fff; color: #3b1a9a; }
+  .lang-sw button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
   @media (max-width: 760px) {
@@ -124,10 +140,13 @@
 </head>
 <body>
 
+<div class="lang-sw glass" role="group" aria-label="Language"><button type="button" data-set="ko" aria-pressed="false">KO</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+
 <section class="hero">
   <div class="hero-card glass">
     <h1>bylhn <span aria-hidden="true">/</span> <span class="apps">apps</span></h1>
-    <p class="tagline">Apps I built because I needed them.</p>
+    <p class="tagline" data-l="en">Apps I built because I needed them.</p>
+    <p class="tagline" data-l="ko">필요해서 직접 만든 앱들</p>
   </div>
   <a class="more" href="#apps">Read more <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
 </section>
@@ -141,34 +160,57 @@
           <img src="planner-icon.png" alt="" width="52" height="52">
           <div>
             <h2>Desktop Planner</h2>
-            <p>Study planner · Windows</p>
+            <p data-l="en">Study planner · Windows</p>
+            <p data-l="ko">스터디 플래너 · Windows</p>
           </div>
         </div>
-        <p class="why">When I wrote my study plans in an app, I stopped opening the app. A plan works when it's always in sight, so I pinned it to the desktop: no window to open, it's just there when you turn on your PC.</p>
-        <ul class="chips">
+        <p class="why" data-l="en">When I wrote my study plans in an app, I stopped opening the app. A plan works when it's always in sight, so I pinned it to the desktop: no window to open, it's just there when you turn on your PC.</p>
+        <p class="why" data-l="ko">공부 계획을 앱에 적어 두면, 그 앱을 열어 보지 않게 되더라고요. 계획은 늘 눈에 보여야 지켜진다고 생각해서 바탕화면에 붙여 버렸어요. 따로 열 필요 없이, 컴퓨터를 켜면 그냥 거기 있어요.</p>
+        <ul class="chips" data-l="en">
           <li>Always on your desktop</li>
           <li>Your data stays on your PC</li>
           <li>Google Calendar sync</li>
         </ul>
+        <ul class="chips" data-l="ko">
+          <li>바탕화면에 늘 보임</li>
+          <li>기록은 내 PC에만</li>
+          <li>구글 캘린더 연동</li>
+        </ul>
         <div class="actions">
-          <a class="btn go" href="https://planner.bylhn.dev/">Go to Planner →</a>
+          <a class="btn go" id="goPlanner" href="https://planner.bylhn.dev/"><span data-l="en">Go to Planner →</span><span data-l="ko">플래너로 이동 →</span></a>
           <a class="btn sub" href="https://github.com/bylhn/desktop-planner" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <p class="meta">Windows 10/11 · Free · Open source (MIT) · Try it in your browser</p>
+        <p class="meta" data-l="en">Windows 10/11 · Free · Open source (MIT) · Try it in your browser</p>
+        <p class="meta" data-l="ko">Windows 10/11 · 무료 · 오픈소스 (MIT) · 웹에서 바로 체험 가능</p>
       </div>
       <figure class="shot"><img src="planner-shot.png" alt="Desktop Planner showing today's routines, to-dos and a monthly calendar" width="1250" height="900" loading="lazy"></figure>
     </article>
 
     <article class="app soon glass" aria-label="Next app, coming soon">
-      <span class="badge">🔒 Coming soon</span>
+      <span class="badge"><span data-l="en">🔒 Coming soon</span><span data-l="ko">🔒 준비 중</span></span>
       <h2>Next app</h2>
-      <p>Something new is in the works.</p>
+      <p data-l="en">Something new is in the works.</p>
+      <p data-l="ko">새로운 앱을 만들고 있어요.</p>
     </article>
 
   </div>
 </section>
 
-<footer>Made by <a href="https://bylhn.github.io/">bylhn</a> · <a href="https://github.com/bylhn" target="_blank" rel="noopener">GitHub</a></footer>
+<footer><span data-l="en">Made by</span><span data-l="ko">만든 사람</span> <a href="https://bylhn.github.io/">bylhn</a> · <a href="https://github.com/bylhn" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, go = document.getElementById('goPlanner');
+    function apply(l, user) {
+      root.lang = l;
+      if (user) { try { localStorage.setItem('bylhn-lang', l); } catch (e) {} }
+      document.querySelectorAll('.lang-sw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      go.href = 'https://planner.bylhn.dev/?lang=' + l; // the planner site opens in the same language
+    }
+    document.querySelectorAll('.lang-sw button').forEach(function (b) { b.onclick = function () { apply(b.dataset.set, true); }; });
+    apply(root.lang, false);
+  })();
+</script>
 
 </body>
 </html>
