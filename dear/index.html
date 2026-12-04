@@ -13,12 +13,12 @@
   <main>
     <section class="opening" id="opening" aria-label="마지막 밤의 우편함 오프닝">
       <div class="ambient" aria-hidden="true"></div>
-      <video id="introVideo" playsinline preload="auto" poster="./letter-arrived.png" aria-label="우편지기가 닫힌 봉투를 보냅니다"><source src="./mailbox-intro.mp4" type="video/mp4"></video>
+      <video id="introVideo" playsinline preload="auto" poster="./letter-arrived.png" aria-label="우편지기가 닫힌 봉투를 보냅니다"></video>
       <p class="brand">DEAR, 2026</p>
       <div class="enter" id="enterPanel" hidden><p>마지막 밤의 초대장이 도착합니다.</p><button id="startButton" type="button">입장하기 ↗</button></div>
     </section>
     <section class="invitation" id="invitation" aria-label="2026년 마지막 밤의 초대장" hidden>
-      <img class="last-frame" src="./letter-arrived.png" alt="" aria-hidden="true">
+      <picture class="last-frame" aria-hidden="true"><source media="(min-width: 701px)" srcset="./letter-arrived-wide.png"><img src="./letter-arrived.png" alt=""></picture>
       <div class="shade" aria-hidden="true"></div>
       <div class="envelope" aria-hidden="true"><div class="back"></div><div class="flap"></div><div class="front"></div><span class="seal">✦</span></div>
       <article class="paper">

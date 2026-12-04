@@ -7,7 +7,17 @@ const replayButton = document.getElementById('replayButton');
 const countdown = document.getElementById('countdown');
 const status = document.getElementById('status');
 const releaseAt = Date.parse('2026-12-31T00:00:00+09:00');
+const desktopVideo = window.matchMedia('(min-width: 701px)');
 let transitioned = false;
+
+function selectVideo() {
+  const wide = desktopVideo.matches;
+  const src = wide ? './mailbox-intro-wide.mp4' : './mailbox-intro.mp4';
+  if (video.getAttribute('src') === src) return;
+  video.src = src;
+  video.poster = wide ? './letter-arrived-wide.png' : './letter-arrived.png';
+  video.load();
+}
 
 function renderCountdown() {
   const remaining = Math.max(0, releaseAt - Date.now());
@@ -33,6 +43,7 @@ function showInvitation() {
 }
 
 function playOpening() {
+  selectVideo();
   transitioned = false;
   invitation.hidden = true;
   opening.hidden = false;
@@ -50,7 +61,10 @@ startButton.addEventListener('click', () => {
 replayButton.addEventListener('click', playOpening);
 video.addEventListener('ended', showInvitation);
 video.addEventListener('error', showInvitation);
-video.querySelector('source')?.addEventListener('error', showInvitation);
+desktopVideo.addEventListener('change', () => {
+  selectVideo();
+  if (!opening.hidden) playOpening();
+});
 renderCountdown();
 setInterval(renderCountdown, 1000);
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) showInvitation();
