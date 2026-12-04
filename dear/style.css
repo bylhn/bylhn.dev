@@ -3,3 +3,26 @@
 @keyframes soften{from{filter:blur(0) brightness(1)}to{filter:blur(11px) brightness(.5)}}@keyframes approach{from{top:30%;transform:translate(-50%,-50%) scale(.75) rotate(-5deg)}to{top:45%;transform:translate(-50%,-50%) scale(1.45) rotate(0)}}@keyframes open-flap{to{transform:rotateX(175deg);z-index:1}}@keyframes lose-seal{to{opacity:0;transform:translate(-50%,-90%) scale(.7)}}@keyframes disappear{to{opacity:0}}@keyframes reveal{from{opacity:0;transform:translateY(80px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes replay-in{from{opacity:0}to{opacity:1}}@media(max-width:600px){.brand{left:14px}.sound{right:12px}.invitation{padding:20px 13px 75px}.paper{min-height:520px}.overline{margin-bottom:28px}.message br{display:none}.envelope{width:54vw}}@media(prefers-reduced-motion:reduce){.last-frame,.envelope,.flap,.seal,.paper,.replay{animation:none}.envelope{display:none}.paper{opacity:1;transform:none}}
 
 .last-frame img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:700px) and (pointer:coarse){.ambient{background-image:url('./letter-arrived.png')}}
+
+/* The invitation grows out of the envelope already present in the film. */
+.invitation{perspective:1200px;background:#101b2d}
+.invitation::before{content:'';position:absolute;z-index:-4;inset:-30px;background:url('./letter-arrived-wide.png') center/cover;filter:blur(30px) brightness(.4)}
+.last-frame{filter:none;transform:none;animation:scene-recede 1.65s .15s both}
+.last-frame img{object-fit:contain}
+.shade{background:linear-gradient(#0b142100,#0b142100);animation:scene-dim 1.55s .2s both}
+.paper{width:min(100%,570px);min-height:550px;padding:58px clamp(28px,7vw,64px) 42px;background:radial-gradient(ellipse at 50% 20%,#fffdf3 0%,#f7edda 68%,#e8d8b9 100%);border:1px solid #fcefd4;border-radius:2px;box-shadow:0 28px 85px #030a1599,inset 0 0 0 8px #fffcf077,inset 0 0 35px #c9a57830;transform-origin:50% 42%;backface-visibility:hidden;animation:letter-unfold 1.45s cubic-bezier(.2,.7,.12,1) .18s both}
+.paper:before{inset:18px;border:1px solid #b89d704f}
+.paper:after{content:'✦';position:absolute;top:29px;left:50%;transform:translateX(-50%);color:#b8945b;font-size:17px}
+.overline{margin:20px 0 39px;color:#a48760;letter-spacing:.32em}
+.paper h1{color:#3b3540;font-size:clamp(29px,3.5vw,39px);line-height:1.5}
+.message{color:#74685f}
+.ornament{color:#b8945b}
+.date{color:#9f7e56}
+.countdown{color:#433b39}
+.replay{animation:replay-in .6s 1.65s both}
+@keyframes scene-recede{0%,20%{filter:blur(0) brightness(1);transform:scale(1)}100%{filter:blur(12px) brightness(.48);transform:scale(1.055)}}
+@keyframes scene-dim{from{background:linear-gradient(#0b142100,#0b142100)}to{background:linear-gradient(#0b142055,#0b1420c9)}}
+@keyframes letter-unfold{0%{opacity:0;transform:translateY(-7vh) scale(.56,.06) rotateX(-72deg)}28%{opacity:1}58%{transform:translateY(-4vh) scale(.72,.82) rotateX(-18deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@media(max-width:700px) and (pointer:coarse){.invitation::before{background-image:url('./letter-arrived.png')}}
+@media(max-width:600px){.paper{min-height:520px;padding:55px 28px 38px}.paper:before{inset:13px}.paper:after{top:23px}.overline{margin:18px 0 26px}}
+@media(prefers-reduced-motion:reduce){.last-frame,.shade,.paper,.replay{animation:none}.last-frame{filter:blur(11px) brightness(.5)}.shade{background:linear-gradient(#0b142055,#0b1420c9)}.paper{opacity:1;transform:none}}
